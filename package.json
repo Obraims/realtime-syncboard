@@ -1,0 +1,17 @@
+{
+  "name": "realtime-syncboard",
+  "version": "1.0.0",
+  "description": "Real-time collaborative Kanban board with WebSockets, SSE, and HTTP polling fallback",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/server.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SyncBoard — Real-Time Collaborative Kanban</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">⚡</span>
+      <div>
+        <h1>SyncBoard</h1>
+        <p class="subtitle">Real-Time Collaborative Kanban</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="transport-badge" id="connectionBadge" title="Current real-time transport">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">Connecting...</span>
+      </div>
+
+      <select id="transportSelect" title="Simulate or switch transport">
+        <option value="auto">Auto (WS → SSE → Poll)</option>
+        <option value="ws">Force WebSocket</option>
+        <option value="sse">Force SSE</option>
+        <option value="poll">Force HTTP Polling</option>
+      </select>
+
+      <div class="presence-bar" id="presenceBar" title="Active collaborators"></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="board-section">
+      <form id="newTaskForm" class="new-task-form">
+        <input type="text" id="taskTitle" placeholder="Add a new task..." required />
+        <input type="text" id="taskDesc" placeholder="Short description (optional)" />
+        <select id="taskPriority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+        <button type="submit">+ Add Task</button>
+      </form>
+
+      <div class="kanban-board" id="kanbanBoard"></div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="panel">
+        <h2>Live Activity</h2>
+        <ul id="activityList" class="activity-list"></ul>
+      </div>
+      <div class="panel">
+        <h2>Connection Log</h2>
+        <ul id="connectionLog" class="connection-log"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
