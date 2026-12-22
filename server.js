@@ -206,7 +206,10 @@ app.get('/api/events', (req, res) => {
 
 // --- HTTP + WebSocket Server ---
 const server = http.createServer(app);
-const wss = new WebSocketServer({ server, path: '/ws' });
+let wss = null;
+
+if (!process.env.VERCEL) {
+  wss = new WebSocketServer({ server, path: '/ws' });
 
 wss.on('connection', (ws, req) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
@@ -316,7 +319,8 @@ const heartbeatInterval = setInterval(() => {
   }
 }, 15000);
 
-wss.on('close', () => clearInterval(heartbeatInterval));
+  wss.on('close', () => clearInterval(heartbeatInterval));
+}
 
 if (require.main === module) {
   server.listen(PORT, () => {
