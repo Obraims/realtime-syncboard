@@ -328,4 +328,7 @@ if (require.main === module) {
   });
 }
 
-module.exports = { app, server, wss, state };
+app.server = server;
+app.state = state;
+
+module.exports = app;
